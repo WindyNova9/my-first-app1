@@ -144,11 +144,12 @@ html[lang="en"] .section-topline { flex-wrap: wrap; }
 .collaboration-card .keyword-tags { gap: 6px; margin-top: 18px; }
 .collaboration-card .keyword-tags li { padding: 3px 8px; background: var(--beige); font-size: 9px; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
 .filter-button { padding: 8px 17px; border: 1px solid var(--line); border-radius: 0; color: #64737b; background: transparent; cursor: pointer; font-size: 11px; transition: .2s ease; }
 .filter-button:hover, .filter-button.active { border-color: var(--navy); color: white; background: var(--navy); }
 .selected-books { margin: 0; }
 .selected-books[hidden] { display: none; }
+.selected-awards[hidden] { display: none; }
 .books-heading { display: flex; align-items: baseline; gap: 14px; margin: 0 0 18px; color: var(--navy); font-family: var(--serif); font-size: 21px; font-weight: 500; }
 .books-heading span { color: var(--gold); font-family: var(--sans); font-size: 9px; letter-spacing: .16em; }
 .books-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

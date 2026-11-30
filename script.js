@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.querySelector(".menu-toggle");
   const siteNav = document.querySelector(".site-nav");
   const filterButtons = document.querySelectorAll(".filter-button");
-  const publicationCards = document.querySelectorAll(".publication-card");
   const selectedBooks = document.querySelector(".selected-books");
+  const selectedAwards = document.querySelector(".selected-awards");
   const topButton = document.querySelector(".floating-top");
   const galleryDialog = document.querySelector(".gallery-dialog");
   const dialogImage = galleryDialog?.querySelector("img");
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // data-categoryとボタンのdata-filterを照合して業績を表示します。
+  // 著書と受賞歴の表示を切り替えます。
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const selectedCategory = button.dataset.filter;
@@ -36,10 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
         filterButton.classList.toggle("active", selected);
         filterButton.setAttribute("aria-pressed", String(selected));
       });
-      publicationCards.forEach((card) => {
-        card.hidden = selectedCategory !== "all" && card.dataset.category !== selectedCategory;
-      });
-      if (selectedBooks) selectedBooks.hidden = selectedCategory !== "all" && selectedCategory !== "book";
+      if (selectedBooks) selectedBooks.hidden = selectedCategory !== "book";
+      if (selectedAwards) selectedAwards.hidden = selectedCategory !== "award";
     });
   });
 
