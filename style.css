@@ -193,14 +193,13 @@ button { font: inherit; }
 .resource-arrow { color: #e4c58e; }
 .resource-link[aria-disabled="true"] .resource-arrow { color: #87949b; }
 
-.gallery-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 225px; gap: 15px; }
-.gallery-item { position: relative; min-width: 0; padding: 0; overflow: hidden; border: 0; background: #d9d4ca; cursor: zoom-in; text-align: left; }
-.gallery-item::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #10263aa6); content: ""; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.gallery-item:hover img { transform: scale(1.05); }
-.gallery-item > span { position: absolute; z-index: 1; right: 15px; bottom: 12px; left: 15px; color: white; font-family: var(--serif); font-size: 14px; }
-.gallery-item small { display: block; color: #e5d6bd; font-family: var(--sans); font-size: 8px; letter-spacing: .16em; }
-.image-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+.gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.hobby-figure { width: 60%; max-width: 760px; margin: 0; text-align: center; }
+.hobby-title { margin: 0 0 16px; color: var(--navy); font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.hobby-title small { margin-left: 9px; color: var(--gold); font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: .16em; }
+.gallery-item { display: block; width: 100%; min-width: 0; padding: 0; overflow: hidden; border: 0; background: transparent; cursor: zoom-in; }
+.gallery-item img { width: 100%; height: auto; }
+.hobby-figure figcaption { margin-top: 12px; color: var(--navy); font-family: var(--serif); font-size: 13px; }
 .gallery-dialog { position: fixed; width: min(900px, calc(100% - 32px)); max-width: 900px; max-height: 90vh; padding: 14px; border: 0; background: white; box-shadow: 0 20px 80px #0005; }
 .gallery-dialog::backdrop { background: #0d1c28d1; }
 .gallery-dialog img { width: 100%; max-height: 75vh; object-fit: contain; background: #f4f2ee; }
@@ -287,9 +286,8 @@ button { font: inherit; }
   .app-grid { grid-template-columns: 1fr; gap: 14px; }
   .app-card { min-height: 0; padding: 22px; }
   .app-card h3 { font-size: 17px; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 145px; gap: 9px; }
-  .gallery-item:first-child { grid-row: span 2; }
-  .gallery-item > span { right: 9px; bottom: 8px; left: 9px; font-size: 11px; }
+  .hobby-figure { width: 100%; }
+  .hobby-title { margin-bottom: 12px; font-size: 18px; }
   .site-footer { flex-wrap: wrap; gap: 14px; padding: 20px 24px; }
   .site-footer > p { order: 3; width: 100%; }
   .floating-top { right: 14px; bottom: 14px; width: 40px; height: 40px; }
