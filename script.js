@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const siteNav = document.querySelector(".site-nav");
   const filterButtons = document.querySelectorAll(".filter-button");
   const publicationCards = document.querySelectorAll(".publication-card");
+  const selectedBooks = document.querySelector(".selected-books");
   const topButton = document.querySelector(".floating-top");
   const galleryDialog = document.querySelector(".gallery-dialog");
   const dialogImage = galleryDialog?.querySelector("img");
@@ -38,11 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
       publicationCards.forEach((card) => {
         card.hidden = selectedCategory !== "all" && card.dataset.category !== selectedCategory;
       });
+      if (selectedBooks) selectedBooks.hidden = selectedCategory !== "all" && selectedCategory !== "book";
     });
   });
 
-  // 写真を選択すると、ダイアログで大きく表示します。
-  document.querySelectorAll(".gallery-item").forEach((item) => {
+  // 表紙やギャラリー写真を選択すると、ダイアログで大きく表示します。
+  document.querySelectorAll(".gallery-item, .book-cover").forEach((item) => {
     item.addEventListener("click", () => {
       if (!galleryDialog || !dialogImage || !dialogCaption || typeof galleryDialog.showModal !== "function") return;
       dialogImage.src = item.dataset.full || "";
@@ -50,6 +52,21 @@ document.addEventListener("DOMContentLoaded", () => {
       dialogCaption.textContent = item.dataset.caption || "";
       galleryDialog.showModal();
     });
+  });
+
+  // data-urlにURLが入っている書籍・教材リンクだけを有効にします。
+  document.querySelectorAll(".book-link, .resource-link").forEach((link) => {
+    const url = link.dataset.url?.trim();
+    const status = link.querySelector(".resource-status");
+    if (url) {
+      link.href = url;
+      link.removeAttribute("aria-disabled");
+      if (status) status.hidden = true;
+    } else {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+      if (status) status.hidden = false;
+    }
   });
 
   dialogClose?.addEventListener("click", () => galleryDialog?.close());
