@@ -40,6 +40,7 @@ button { font: inherit; }
 .hero-intro { max-width: 400px; margin: 22px 0 26px; color: #5f6b72; font-size: 15px; line-height: 2; }
 .hero-profile { margin: 0 0 22px; }
 .hero-name { margin: 0; color: var(--navy); font-size: 17px; font-weight: 600; line-height: 1.6; }
+.hero-name rt, .profile-name rt { color: var(--muted); font-size: .4em; font-weight: 400; }
 .hero-name span, .profile-name span { display: block; color: var(--muted); font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .04em; }
 .hero-affiliation { margin: 5px 0 9px; color: #596973; font-size: 13px; line-height: 1.7; }
 .hero-affiliation span { display: block; color: var(--muted); font-size: 12px; }
