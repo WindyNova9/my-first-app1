@@ -11,6 +11,10 @@
   --serif: "Iowan Old Style", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --sans: "Avenir Next", Avenir, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
+html[lang="zh-CN"] {
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", sans-serif;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 body { margin: 0; color: var(--ink); background: #fff; font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
@@ -29,7 +33,18 @@ button { font: inherit; }
 .site-nav a:hover { color: var(--gold); }
 .site-nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: var(--navy); content: ""; transform: scaleX(0); transition: transform .2s ease; }
 .site-nav a:hover::after { transform: scaleX(1); }
+.language-switch { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; margin-left: clamp(14px, 2vw, 28px); color: var(--muted); font-size: 10px; white-space: nowrap; }
+.language-switch a[aria-current="page"] { padding-bottom: 2px; border-bottom: 1px solid var(--gold); color: var(--navy); font-weight: 600; }
+.language-switch a:hover { color: var(--gold); }
 .menu-toggle { display: none; }
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .site-header { padding: 0 3%; }
+  .wordmark { font-size: 17px; }
+  .site-nav { gap: 8px; }
+  .site-nav a { font-size: 10px; }
+  .language-switch { gap: 5px; margin-left: 10px; font-size: 9px; }
+}
 
 .hero { position: relative; display: grid; min-height: min(700px, calc(100svh - 78px)); grid-template-columns: .87fr 1.13fr; padding-left: 10.4%; background: var(--hero-ivory); }
 .hero-copy { z-index: 1; align-self: center; padding: 58px 32px 82px 0; }
